@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartTable — Dashboard</title>
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <div class="brand-text">
+          <div class="name">SmartTable</div>
+          <div class="sub">Intelligent Scheduling</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#" data-view="dashboard" class="active">
+          <span class="nav-dot"></span> Dashboard
+        </a>
+        <a href="#" data-view="timetable">
+          <span class="nav-dot"></span> Timetable
+        </a>
+        <a href="#" data-view="autoscheduler"><span class="nav-dot"></span> Auto Scheduler</a>
+        <a href="#" data-view="analytics"><span class="nav-dot"></span> AI Analytics</a>
+        <a href="#" data-view="faculty"><span class="nav-dot"></span> Faculty</a>
+        <a href="#" data-view="rooms"><span class="nav-dot"></span> Rooms</a>
+        <a href="#" data-view="subjects"><span class="nav-dot"></span> Subjects</a>
+        <a href="#" data-view="settings"><span class="nav-dot"></span> Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="ai-chip">⚡ AI Powered</div>
+        <div class="version">Prototype</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <div class="subtle" id="last-updated">Last updated: 9/18/2025</div>
+        </div>
+        <div class="header-actions">
+          <select id="semester-select" class="select-small">
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option selected>Semester 3</option>
+            <option>Semester 4</option>
+          </select>
+
+          <select id="section-select" class="select-small">
+            <option>Section A</option>
+            <option>Section B</option>
+          </select>
+
+          <button id="login-btn" class="btn-login">Login</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboard" class="view">
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">Total Classes</div>
+            <div class="card-value">4</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Active Faculty</div>
+            <div class="card-value">3</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Available Rooms</div>
+            <div class="card-value">5</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Conflicts</div>
+            <div class="card-value conflict">0</div>
+          </div>
+        </div>
+
+        <div class="panels">
+          <div class="panel small">
+            <div class="panel-title">Room Utilization</div>
+            <div class="progress">
+              <div class="progress-bar" style="width:0.5%"></div>
+            </div>
+            <div class="hint">Low utilization - rooms available for scheduling</div>
+          </div>
+
+          <div class="panel small">
+            <div class="panel-title">Faculty Workload (avg)</div>
+            <div class="progress">
+              <div class="progress-bar green" style="width:8.9%"></div>
+            </div>
+            <div class="hint">Faculty capacity available for more classes</div>
+          </div>
+
+          <div class="panel large">
+            <div class="panel-title">Faculty Workload Distribution</div>
+            <div class="faculty-list">
+              <div class="faculty-item">
+                <div class="avatar">DS</div>
+                <div class="f-info">
+                  <div class="f-name">Dr. Sarah Johnson</div>
+                  <div class="f-dept">Computer Science</div>
+                </div>
+                <div class="f-bar-wrap">
+                  <div class="f-hours">2/15 hrs</div>
+                  <div class="f-progress"><div style="width:13.3%"></div></div>
+                </div>
+              </div>
+
+              <div class="faculty-item">
+                <div class="avatar">MC</div>
+                <div class="f-info">
+                  <div class="f-name">Prof. Michael Chen</div>
+                  <div class="f-dept">Computer Science</div>
+                </div>
+                <div class="f-bar-wrap">
+                  <div class="f-hours">1/14 hrs</div>
+                  <div class="f-progress"><div style="width:7%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMETABLE VIEW -->
+      <section id="timetable" class="view hidden">
+        <div class="legend">
+          <div class="legend-item lecture">Lecture</div>
+          <div class="legend-item lab">Lab</div>
+          <div class="legend-item tut">Tutorial</div>
+          <div class="legend-item drag">Drag to reschedule</div>
+        </div>
+
+        <div class="timetable-card">
+          <table class="time-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="time-col">09:00 - 10:00</td>
+                <td class="cell filled lecture">
+                  <div class="subject">Data Structures and Algorithms</div>
+                  <div class="meta">Dr. Sarah Johnson • Room A-101 • CS301</div>
+                  <div class="small">55 students</div>
+                </td>
+                <td class="cell empty">Drop here</td>
+                <td class="cell empty">Drop here</td>
+                <td class="cell empty">Drop here</td>
+                <td class="cell empty">Drop here</td>
+              </tr>
+
+              <tr>
+                <td class="time-col">10:00 - 11:00</td>
+                <td class="cell empty">Drop here</td>
+                <td class="cell filled lecture">
+                  <div class="subject">Database Management Systems</div>
+                  <div class="meta">Dr. Sarah Johnson • Room A-102 • CS302</div>
+                  <div class="small">52 students</div>
+                </td>
+                <td class="cell empty">Drop here</td>
+                <td class="cell empty">Drop here</td>
+                <td class="cell empty">Drop here</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AUTO SCHEDULER VIEW -->
+      <section id="autoscheduler" class="view hidden">
+        <h2>Auto Scheduler</h2>
+        <p>This is the Auto Scheduler section.</p>
+      </section>
+
+      <!-- AI ANALYTICS VIEW -->
+      <section id="analytics" class="view hidden">
+        <h2>AI Analytics</h2>
+        <p>Insights and reports will appear here.</p>
+      </section>
+
+      <!-- FACULTY VIEW -->
+      <section id="faculty" class="view hidden">
+        <h2>Faculty</h2>
+        <p>Faculty information will be displayed here.</p>
+      </section>
+
+      <!-- ROOMS VIEW -->
+      <section id="rooms" class="view hidden">
+        <h2>Rooms</h2>
+        <p>Room details will be displayed here.</p>
+      </section>
+
+      <!-- SUBJECTS VIEW -->
+      <section id="subjects" class="view hidden">
+        <h2>Subjects</h2>
+        <p>Subjects list will be displayed here.</p>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="settings" class="view hidden">
+        <h2>Settings</h2>
+        <p>Customize your application here.</p>
+      </section>
+
+      <!-- SIMPLE LOGIN MODAL -->
+      <div id="login-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card">
+          <h3>Login</h3>
+          <input id="username" placeholder="Username" />
+          <input id="password" type="password" placeholder="Password" />
+          <div class="modal-actions">
+            <button id="login-submit" class="btn-primary">Sign in</button>
+            <button id="login-close" class="btn-ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll(".sidebar a");
+      const sections = document.querySelectorAll(".main .view");
+      const pageTitle = document.getElementById("page-title");
+
+      links.forEach(link => {
+        link.addEventListener("click", e => {
+          e.preventDefault();
+
+          const target = link.getAttribute("data-view");
+
+          // Remove active class from all links
+          links.forEach(l => l.classList.remove("active"));
+
+          // Add active to clicked link
+          link.classList.add("active");
+
+          // Show the clicked section, hide others
+          sections.forEach(sec => {
+            if (sec.id === target) {
+              sec.classList.remove("hidden");
+            } else {
+              sec.classList.add("hidden");
+            }
+          });
+
+          // Update page title
+          pageTitle.textContent = link.textContent.trim();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
